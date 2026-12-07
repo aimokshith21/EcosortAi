@@ -17,47 +17,23 @@ MODEL_PATH = BASE_DIR / "waste_model.pth"
 CLASSES_PATH = BASE_DIR / "classes.json"
 EXAMPLES_DIR = BASE_DIR / "examples"
 
-# Update these keys to match the exact class names in classes.json
+# Matched to classes.json: "Cardboard", "Food Organics", "Glass", "Metal"
 DUSTBIN_INFO = {
-    "plastic": (
-        "Blue Dustbin (Dry / Recyclable)",
-        "Rinse out food or liquid residue and flatten bottles or containers before tossing.",
-    ),
-    "paper": (
-        "Blue Dustbin (Dry / Recyclable)",
-        "Keep clean and dry for recycling; avoid heavily oiled or food-stained paper.",
-    ),
     "cardboard": (
         "Blue Dustbin (Dry / Recyclable)",
         "Flatten boxes and remove tape or food grease before recycling.",
     ),
+    "food organics": (
+        "Green Dustbin (Wet / Biodegradable)",
+        "Dispose of food scraps, leftovers, and compostable organic waste in the wet bin.",
+    ),
     "glass": (
         "Blue Dustbin (Dry / Recyclable)",
-        "Rinse jars and bottles carefully; wrap broken glass safely if required locally.",
+        "Rinse bottles and jars carefully before placing them in the dry/recyclable bin.",
     ),
     "metal": (
         "Blue Dustbin (Dry / Recyclable)",
-        "Rinse cans and tins; avoid sharp edges and place in dry recyclables.",
-    ),
-    "organic": (
-        "Green Dustbin (Wet / Biodegradable)",
-        "Dispose of food scraps, fruit/vegetable peels, and compostable organic waste.",
-    ),
-    "biodegradable": (
-        "Green Dustbin (Wet / Biodegradable)",
-        "Put kitchen waste, leftovers, and natural biodegradable items in the wet bin.",
-    ),
-    "hazardous": (
-        "Red Dustbin (Hazardous / Special)",
-        "Keep away from regular dry and wet waste; follow local hazardous waste rules.",
-    ),
-    "e-waste": (
-        "Red / Special E-Waste Collection",
-        "Do not mix batteries, wires, or electronics with household trash; use an e-waste drop-off.",
-    ),
-    "trash": (
-        "Black / Non-Recyclable Bin",
-        "For mixed or non-recyclable items that cannot go into dry or wet sorting.",
+        "Rinse cans and tins and avoid sharp edges before recycling.",
     ),
 }
 
@@ -73,7 +49,6 @@ def load_classes(path: Path) -> list[str]:
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     if isinstance(data, dict):
-        # Supports {"0": "plastic", "1": "paper"} or {"plastic": 0, ...}
         if all(str(k).isdigit() for k in data.keys()):
             return [data[str(i)] for i in range(len(data))]
         return list(data.keys())
